@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Defigo Signature Generator</title>
+<style>
+  :root{
+    --navy:#2b2c4e;
+    --navy-light:#4a4a68;
+    --paper:#f7f7f9;
+    --line:#e0e0e6;
+    --accent:#2b2c4e;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    background:var(--paper);
+    color:#1c1c28;
+  }
+  .wrap{max-width:1100px;margin:0 auto;padding:32px 20px 60px;}
+  h1{font-size:22px;margin:0 0 4px;color:var(--navy);}
+  .sub{color:#666;margin:0 0 28px;font-size:14px;}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;}
+  @media (max-width:820px){.grid{grid-template-columns:1fr;}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;}
+  .card h2{font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--navy-light);margin:0 0 16px;}
+  label{display:block;font-size:13px;font-weight:600;margin:14px 0 5px;color:#333;}
+  label.first{margin-top:0;}
+  input[type=text]{
+    width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:6px;
+    font-size:14px;font-family:inherit;
+  }
+  input[type=text]:focus{outline:2px solid var(--navy);outline-offset:1px;border-color:var(--navy);}
+  details{margin-bottom:4px;}
+  summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--navy);padding:4px 0;}
+  .setup-note{font-size:12.5px;color:#666;line-height:1.5;margin:8px 0 14px;background:#fbf7ea;border:1px solid #e8dbb0;padding:10px 12px;border-radius:6px;}
+  .setup-note a{color:var(--navy);}
+  .url-row{display:flex;gap:8px;align-items:center;margin-bottom:8px;}
+  .url-row span{width:80px;font-size:12.5px;color:#555;flex-shrink:0;}
+  .url-row input{font-size:12.5px;padding:7px 9px;}
+  .status-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+  .status-ok{background:#3fa25a;}
+  .status-missing{background:#d9534f;}
+  .preview-outer{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;position:sticky;top:20px;}
+  #sig-preview{padding:8px 4px;}
+  .copy-btn{
+    margin-top:16px;width:100%;padding:12px;border:none;border-radius:7px;
+    background:var(--navy);color:#fff;font-size:14.5px;font-weight:600;cursor:pointer;
+  }
+  .copy-btn:disabled{background:#b7b7c3;cursor:not-allowed;}
+  .copy-btn:not(:disabled):hover{background:#20213e;}
+  .copied-msg{text-align:center;font-size:13px;color:#3fa25a;font-weight:600;margin-top:8px;height:16px;}
+  .howto{font-size:12.5px;color:#777;margin-top:10px;line-height:1.5;}
+  .placeholder-img{
+    display:inline-flex;align-items:center;justify-content:center;
+    background:#e9e9ef;color:#999;font-size:10px;text-align:center;border-radius:4px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Defigo email signature generator</h1>
+  <p class="sub">Fill in your details below, click Copy signature, then paste it into Gmail's signature box.</p>
+
+  <div class="grid">
+    <!-- LEFT: FORM -->
+    <div class="card">
+      <details id="setup-block">
+        <summary>⚙ Advanced — image links (leave as is)</summary>
+        <div class="setup-note">
+          These are already set up for you — no need to touch this section. It's only here in case a logo or icon ever needs to be swapped out (ask whoever manages the signature template first).
+        </div>
+        <div class="url-row"><span id="dot-header" class="status-dot status-missing"></span><span>Photo/logo</span><input type="text" id="url-header" placeholder="https://i.ibb.co/..../header.png" value="https://raw.githubusercontent.com/christopherstray-sys/Defigo-Signature-Assets/refs/heads/main/1_header_photo.png"></div>
+        <div class="url-row"><span id="dot-phone" class="status-dot status-missing"></span><span>Phone icon</span><input type="text" id="url-phone" placeholder="https://i.ibb.co/..../phone.png" value="https://raw.githubusercontent.com/christopherstray-sys/Defigo-Signature-Assets/refs/heads/main/2_icon_phone.png"></div>
+        <div class="url-row"><span id="dot-email" class="status-dot status-missing"></span><span>Email icon</span><input type="text" id="url-email" placeholder="https://i.ibb.co/..../email.png" value="https://raw.githubusercontent.com/christopherstray-sys/Defigo-Signature-Assets/refs/heads/main/3_icon_email.png"></div>
+        <div class="url-row"><span id="dot-globe" class="status-dot status-missing"></span><span>Globe icon</span><input type="text" id="url-globe" placeholder="https://i.ibb.co/..../globe.png" value="https://raw.githubusercontent.com/christopherstray-sys/Defigo-Signature-Assets/refs/heads/main/4_icon_globe.png"></div>
+        <div class="url-row"><span id="dot-pin" class="status-dot status-missing"></span><span>Pin icon</span><input type="text" id="url-pin" placeholder="https://i.ibb.co/..../pin.png" value="https://raw.githubusercontent.com/christopherstray-sys/Defigo-Signature-Assets/refs/heads/main/5_icon_pin.png"></div>
+      </details>
+
+      <h2 style="margin-top:22px;">Employee details</h2>
+      <label class="first">Full name</label>
+      <input type="text" id="f-name" placeholder="Christopher Stray">
+
+      <label>Job title</label>
+      <input type="text" id="f-title" placeholder="Sales and Marketing Assistant">
+
+      <label>Phone number</label>
+      <input type="text" id="f-phone" placeholder="+47 22 21 00 20">
+
+      <label>Email address</label>
+      <input type="text" id="f-email" placeholder="partner@getdefigo.com">
+
+      <label>Office address</label>
+      <input type="text" id="f-address" value="Bogstadveien 27b, Oslo">
+    </div>
+
+    <!-- RIGHT: PREVIEW -->
+    <div class="preview-outer">
+      <h2 style="font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--navy-light);margin:0 0 14px;">Live preview</h2>
+      <div id="sig-preview"></div>
+      <button class="copy-btn" id="copy-btn" disabled>Copy signature</button>
+      <div class="copied-msg" id="copied-msg"></div>
+      <div class="howto">Paste into Gmail: Settings (gear icon) → See all settings → General tab → Signature → click into the box → paste. Then Save Changes.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const ids = ['header','phone','email','globe','pin'];
+const urlInputs = {};
+ids.forEach(id => urlInputs[id] = document.getElementById('url-'+id));
+
+const fName = document.getElementById('f-name');
+const fTitle = document.getElementById('f-title');
+const fPhone = document.getElementById('f-phone');
+const fEmail = document.getElementById('f-email');
+const fAddress = document.getElementById('f-address');
+
+const preview = document.getElementById('sig-preview');
+const copyBtn = document.getElementById('copy-btn');
+const copiedMsg = document.getElementById('copied-msg');
+const setupBlock = document.getElementById('setup-block');
+
+const STORAGE_KEY = 'defigo_sig_image_urls_v1';
+
+function loadSavedUrls(){
+  try{
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    ids.forEach(id => { if(saved[id]) urlInputs[id].value = saved[id]; });
+  }catch(e){}
+}
+function saveUrls(){
+  try{
+    const data = {};
+    ids.forEach(id => data[id] = urlInputs[id].value.trim());
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  }catch(e){}
+}
+
+function allUrlsFilled(){
+  return ids.every(id => urlInputs[id].value.trim().length > 0);
+}
+
+function updateDots(){
+  ids.forEach(id => {
+    const dot = document.getElementById('dot-'+id);
+    const filled = urlInputs[id].value.trim().length > 0;
+    dot.className = 'status-dot ' + (filled ? 'status-ok' : 'status-missing');
+  });
+  if(allUrlsFilled()) setupBlock.open = false;
+}
+
+function telLink(display){
+  let digits = display.replace(/[^\d+]/g,'');
+  return 'tel:' + digits;
+}
+
+function mapsLink(address){
+  return 'https://maps.google.com/?q=' + encodeURIComponent(address);
+}
+
+function imgOrPlaceholder(url, w, h, label){
+  if(url){
+    return `<img src="${url}" width="${w}" height="${h}" alt="${label}" style="display:block;border:0;">`;
+  }
+  return `<div class="placeholder-img" style="width:${w}px;height:${h}px;">${label}</div>`;
+}
+
+function buildSignatureHTML(forCopy){
+  const name = fName.value.trim() || 'Full Name';
+  const title = fTitle.value.trim() || 'Job Title';
+  const phoneDisplay = fPhone.value.trim() || '+47 00 00 00 00';
+  const email = fEmail.value.trim() || 'name@getdefigo.com';
+  const address = fAddress.value.trim() || 'Bogstadveien 27b, Oslo';
+
+  const navy = '#2b2c4e';
+  const navyLight = '#4a4a68';
+
+  const headerUrl = urlInputs.header.value.trim();
+  const phoneUrl = urlInputs.phone.value.trim();
+  const emailUrl = urlInputs.email.value.trim();
+  const globeUrl = urlInputs.globe.value.trim();
+  const pinUrl = urlInputs.pin.value.trim();
+
+  const headerImg = forCopy
+    ? `<img src="${headerUrl}" width="112" alt="Defigo" style="display:block;border:0;">`
+    : imgOrPlaceholder(headerUrl, 112, 150, 'photo/logo');
+
+  const row = (url, label, text, href) => {
+    const icon = forCopy
+      ? `<img src="${url}" width="20" height="20" alt="${label}" style="display:block;border:0;">`
+      : imgOrPlaceholder(url, 20, 20, label[0]);
+    return `
+      <tr><td style="padding-bottom:6px;">
+        <table cellpadding="0" cellspacing="0" border="0"><tr>
+          <td style="padding-right:8px;">${icon}</td>
+          <td style="vertical-align:middle;">
+            <a href="${href}" style="font-family:Arial, Helvetica, sans-serif; font-size:13px; color:${navy}; text-decoration:none;">${text}</a>
+          </td>
+        </tr></table>
+      </td></tr>`;
+  };
+
+  return `
+<table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial, Helvetica, sans-serif;">
+<tr>
+  <td style="vertical-align:top; padding-right:14px;">${headerImg}</td>
+  <td style="vertical-align:top; padding-right:14px;">
+    <div style="width:2px; background-color:${navy}; height:150px; font-size:0; line-height:0;">&nbsp;</div>
+  </td>
+  <td style="vertical-align:top;">
+    <table cellpadding="0" cellspacing="0" border="0">
+      <tr><td style="padding-bottom:4px;"><span style="font-family:Arial, Helvetica, sans-serif; font-size:19px; font-weight:bold; color:${navy};">${name}</span></td></tr>
+      <tr><td style="padding-bottom:10px;"><span style="font-family:Arial, Helvetica, sans-serif; font-size:13px; color:${navyLight};">${title}</span></td></tr>
+      ${row(phoneUrl, 'Phone', phoneDisplay, telLink(phoneDisplay))}
+      ${row(emailUrl, 'Email', email, 'mailto:' + email)}
+      ${row(globeUrl, 'Website', 'www.getdefigo.com', 'https://www.getdefigo.com')}
+      ${row(pinUrl, 'Address', address, mapsLink(address))}
+    </table>
+  </td>
+</tr>
+</table>`;
+}
+
+function render(){
+  preview.innerHTML = buildSignatureHTML(false);
+  copyBtn.disabled = !allUrlsFilled();
+  updateDots();
+  saveUrls();
+}
+
+function copySignature(){
+  // Build a hidden container with the "for copy" version (real <img> tags, no placeholders)
+  const hidden = document.createElement('div');
+  hidden.style.position = 'fixed';
+  hidden.style.left = '-9999px';
+  hidden.style.top = '0';
+  hidden.contentEditable = 'true';
+  hidden.innerHTML = buildSignatureHTML(true);
+  document.body.appendChild(hidden);
+
+  const range = document.createRange();
+  range.selectNodeContents(hidden);
+  const sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+
+  try{
+    const ok = document.execCommand('copy');
+    copiedMsg.textContent = ok ? 'Copied! Paste it into Gmail\'s signature box.' : 'Copy failed — try selecting the preview manually.';
+  }catch(e){
+    copiedMsg.textContent = 'Copy failed — try selecting the preview manually.';
+  }
+
+  sel.removeAllRanges();
+  document.body.removeChild(hidden);
+  setTimeout(() => copiedMsg.textContent = '', 4000);
+}
+
+[fName, fTitle, fPhone, fEmail, fAddress].forEach(el => el.addEventListener('input', render));
+ids.forEach(id => urlInputs[id].addEventListener('input', render));
+copyBtn.addEventListener('click', copySignature);
+
+loadSavedUrls();
+render();
+if(allUrlsFilled()) setupBlock.open = false; else setupBlock.open = true;
+</script>
+</body>
+</html>
